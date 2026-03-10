@@ -1,0 +1,58 @@
+Procedure dot_product(v1, v2 : array of integer, n : integer, var ps : integer)
+
+Var i : integer
+
+Begin
+    ps ← 0
+    For i ← 0 to n-1 do
+        ps ← ps + v1[i] * v2[i]
+    EndFor
+End
+
+Algorithm Orthogonal_Test
+
+Var v1[100], v2[100] : array of integer
+    n, p, i, k, ps : integer
+
+Begin
+
+    Read p
+
+    For k ← 1 to p do
+
+        Read n
+
+        For i ← 0 to n-1 do
+            Read v1[i]
+        EndFor
+
+        For i ← 0 to n-1 do
+            Read v2[i]
+        EndFor
+
+        Call dot_product(v1, v2, n, ps)
+
+        If ps = 0 then
+            Write "Orthogonal"
+        Else
+            Write "Not Orthogonal"
+        EndIf
+
+    EndFor
+
+End
+
+
+Function dot_product(v1, v2 : array of integer, n : integer) : integer
+
+Var i, ps : integer
+
+Begin
+    ps ← 0
+
+    For i ← 0 to n-1 do
+        ps ← ps + v1[i] * v2[i]
+    EndFor
+
+    Return ps
+End
